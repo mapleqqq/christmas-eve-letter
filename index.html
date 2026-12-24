@@ -11,9 +11,9 @@
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 48% 15%,#354779 0,transparent 63%),linear-gradient(#151e3b,#0b1226);color:var(--cream);font:500 1rem/1.5 system-ui,"Microsoft YaHei",sans-serif}
 .stage{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:1.25rem}
-.board{position:absolute;inset:max(9px,2.8vmin);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(6px,1.5vmin,18px);pointer-events:none}
-@media(max-width:1000px){.board{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))}}
-@media(max-width:470px){.board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:6px}}
+.board{position:absolute;inset:max(9px,2.8vmin);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(6px,1.5vmin,18px);pointer-events:none}
+@media(max-width:1000px){.board{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}}
+@media(max-width:470px){.board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));gap:6px}}
 .window{--paper:#f7e7d0;--bar:#f0b7ab;display:grid;grid-template-rows:auto 1fr;min-width:0;overflow:hidden;align-self:center;min-height:70%;border-radius:clamp(7px,1.1vmin,13px);background:var(--paper);border:1px solid #fff9;color:#352135;box-shadow:0 8px 24px #080a235c;opacity:0;transform:rotate(var(--turn));animation:pop .35s var(--delay) cubic-bezier(.2,.8,.25,1.2) both}
 .window:nth-child(4n+2){--paper:#e3f1df;--bar:#b5d6b4}
 .window:nth-child(4n+3){--paper:#f7dfeb;--bar:#ebb0ce}
@@ -21,6 +21,7 @@ body{margin:0;background:radial-gradient(ellipse at 48% 15%,#354779 0,transparen
 .bar{display:flex;align-items:center;justify-content:space-between;gap:.3rem;white-space:nowrap;padding:3px 7px;background:var(--bar);font-size:clamp(.58rem,1.45vmin,.76rem);letter-spacing:.03em}
 .bar span:first-child{overflow:hidden;text-overflow:ellipsis}
 .window p{align-self:center;text-align:center;margin:0;padding:4px 5px;line-height:1.28;font-size:clamp(.76rem,2.05vmin,1.13rem);font-weight:720;text-wrap:balance}
+.slot{position:relative;min-width:0;min-height:0;display:grid;align-items:center}.slot .window{position:absolute;inset:3% 7% 12% 1%;min-height:0;align-self:auto}.slot .window+.window{inset:13% 0 1% 6%;z-index:1}.slot:nth-child(4n+2) .window{--paper:#e3f1df;--bar:#b5d6b4}.slot:nth-child(4n+3) .window{--paper:#f7dfeb;--bar:#ebb0ce}.slot:nth-child(4n) .window{--paper:#e7e8fa;--bar:#bcc3ee}@media(max-width:470px){.bar{padding:1px 5px}.window p{padding:2px 4px;font-size:clamp(.68rem,2.9vw,.92rem)}}
 @keyframes pop{from{opacity:0;transform:translateY(11px) scale(.59) rotate(var(--turn))}to{opacity:1;transform:translateY(0) scale(1) rotate(var(--turn))}}
 .veil{position:absolute;inset:0;background:#091023a8;opacity:0;pointer-events:none;transition:opacity 1.2s ease}
 .stage.arrived .veil{opacity:1}
@@ -58,7 +59,29 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
     '愿你冬天不冷，心里有光','愿你的烦恼落在雪里','愿你每天都有值得笑的事',
     '愿你被温柔以待','愿你走过的路都有好风景','愿你爱的，也爱着你',
     '愿好消息比雪先到','愿你三餐有味，四季不慌','愿你有勇气，也有人依靠',
-    '愿你期待的事都慢慢实现','愿你今天比昨天更开心','平安夜快乐'
+    '愿你期待的事都慢慢实现','愿你今天比昨天更开心','平安夜快乐',
+    "愿你做喜欢的事，见想见的人",
+    "愿你有说走就走的勇气",
+    "愿你的努力都被看见",
+    "愿你今晚的心事轻一点",
+    "愿每次出发都有好天气",
+    "愿你回家时总有一盏灯",
+    "愿你累的时候，能安心歇一会儿",
+    "愿你把喜欢留给值得的事",
+    "愿你遇到难题，也遇到帮你的人",
+    "愿你一觉睡到自然醒",
+    "愿你收到一个刚刚好的拥抱",
+    "愿你的冰箱常有好吃的",
+    "愿你忙里也能偷一点闲",
+    "愿你偶尔绕路，也能看到好风景",
+    "愿你常有好奇心，也常有好心情",
+    "愿你不赶时间时，任雪慢慢下",
+    "愿你和老朋友还有说不完的话",
+    "愿你的好消息有人来分享",
+    "愿你想吃的那家店刚好没排队",
+    "愿你照顾别人，也记得照顾自己",
+    "愿你每次出门，都能平安回来",
+    "愿今晚的祝福陪你走得久一点"
   ];
   const icons = ['🍎','✦','♡','❄','🎁'];
   const turns = [-2,1,-1.2,1.8,0,1.1];
@@ -73,10 +96,11 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
     stage.classList.remove('arrived');
     final.hidden = true;
     const frag = document.createDocumentFragment();
+    const slots = Array.from({length:20},() => {const slot=document.createElement('div');slot.className='slot';frag.append(slot);return slot;});
     lines.forEach((line,i) => {
       const win = document.createElement('div');
       win.className = 'window';
-      win.style.setProperty('--delay', (i * 108) + 'ms');
+      win.style.setProperty('--delay', (i * 75) + 'ms');
       win.style.setProperty('--turn', turns[i % turns.length] + 'deg');
       const bar = document.createElement('div');
       bar.className = 'bar';
@@ -88,7 +112,7 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
       const text = document.createElement('p');
       text.textContent = line;
       win.append(bar,text);
-      frag.append(win);
+      slots[i % slots.length].append(win);
     });
     board.replaceChildren(frag);
     function land() {
@@ -99,7 +123,7 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
       }));
     }
     if (reduced.matches) land();
-    else timer = window.setTimeout(land,lines.length * 108 + 740);
+    else timer = window.setTimeout(land,lines.length * 75 + 790);
   }
   document.getElementById('replay').addEventListener('click',() => play(true));
   play(false);
