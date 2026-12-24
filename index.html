@@ -83,21 +83,50 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
 @keyframes envelope-open{0%{opacity:0;transform:translate(-50%,10px) rotateX(0)}22%,37%{opacity:1;transform:translate(-50%,0) rotateX(0)}62%{opacity:1;transform:translate(-50%,0) rotateX(164deg)}100%{opacity:0;transform:translate(-50%,0) rotateX(175deg)}}
 @keyframes unfold-letter{0%{opacity:0;transform:translateY(79%) scale(.58,.23) rotate(-4deg);clip-path:inset(0 0 75% 0)}32%{opacity:1;transform:translateY(37%) scale(.72,.45) rotate(-2deg);clip-path:inset(0 0 36% 0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce){.stage.arrived .envelope-back,.stage.arrived .envelope-front,.stage.arrived .envelope-flap,.stage.arrived .envelope-seal{display:none}.stage.arrived .letter-paper{animation:none}}
+
+/* One envelope travels from the center to the header before it opens. */
+.finish-slot{min-height:clamp(148px,22svh,190px)}
+.stage .final:not([hidden]),.stage.arrived .final{overflow:visible;min-height:clamp(148px,22svh,190px);padding:0;display:grid;place-items:start center}
+.stage .board{visibility:hidden}
+.stage.assembling .board{visibility:visible}
+.stage .envelope-unit{position:absolute;top:58%;left:50%;width:min(66vw,15.4rem);aspect-ratio:2.25;z-index:3;transform:translate(-50%,calc(-50% + var(--drop,0px))) scale(1.24);transition:transform 1.13s cubic-bezier(.25,.72,.27,1);perspective:650px}
+.stage.travelling .envelope-unit{transform:translate(-50%,-50%) scale(.88)}
+.envelope-unit .envelope-back,.envelope-unit .envelope-front,.envelope-unit .envelope-flap{width:100%;inset:0;transform:none}
+.envelope-unit .envelope-flap{transform:rotateX(0)}
+.unseal{position:absolute;z-index:7;left:50%;top:61%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:.38rem;white-space:nowrap;min-height:44px;border:1px solid #ffe2a5;border-radius:99px;padding:.4rem .8rem;font:700 .8rem/1.1 system-ui,sans-serif;background:#f8d39d;color:#552c32;box-shadow:0 3px 7px #3a132750;cursor:pointer;transition:opacity .25s ease}
+.unseal:focus-visible{outline:3px solid #fff6df;outline-offset:4px}
+.stage.travelling .unseal{opacity:0;pointer-events:none}
+.envelope-unit .envelope-seal{bottom:auto;top:61%;transform:translate(-50%,-50%);display:none}
+.stage.travelling .envelope-unit .envelope-seal{display:grid}
+.stage.arrived .envelope-unit{animation:unit-fade 2.55s ease both;pointer-events:none}
+.stage.arrived .envelope-unit .envelope-back,.stage.arrived .envelope-unit .envelope-front{animation:none}
+.stage.arrived .envelope-unit .envelope-flap{animation:flap-real 1.27s ease both}
+.stage.arrived .envelope-unit .envelope-seal{animation:seal-real .58s ease both}
+.letter-paper{visibility:hidden;opacity:0}
+.stage.arrived .letter-paper{visibility:visible;animation:pull-paper 1.72s .72s cubic-bezier(.16,.76,.22,1) both}
+@keyframes flap-real{0%,22%{transform:rotateX(0)}100%{transform:rotateX(176deg)}}
+@keyframes seal-real{0%,28%{opacity:1}100%{opacity:0}}
+@keyframes unit-fade{0%,58%{opacity:1}100%{opacity:0}}
+@keyframes pull-paper{0%{opacity:0;transform:translateY(54%) scale(.57,.22);clip-path:inset(0 0 70% 0)}36%{opacity:1;transform:translateY(24%) scale(.74,.51);clip-path:inset(0 0 36% 0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.stage .envelope-unit,.unseal{transition:none}.stage.arrived .envelope-unit{display:none}.stage.arrived .letter-paper{animation:none;opacity:1}}
 </style>
 </head>
 <body>
 <main id="stage" class="stage">
   <div id="board" class="board" aria-hidden="true"><svg class="apple-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 31 C37 19 13 20 9 39 C3 55 13 76 23 87 C33 99 41 96 50 91 C59 96 68 99 78 87 C89 76 98 55 91 39 C87 20 65 19 50 31Z"/><path d="M49 28 C48 21 46 16 43 15 L46 12 C49 15 51 19 52 23 C58 10 68 3 84 5 C82 15 69 24 53 25 L53 29Z"/></svg></div>
   <div class="veil" aria-hidden="true"></div>
-  <div class="finish-slot"><section id="final" class="final" aria-labelledby="headline" hidden>
-  <div class="envelope-back" aria-hidden="true"></div>
-  <article class="letter-paper">
+  <div class="finish-slot"><section id="final" class="final" aria-label="平安夜来信">
+  <div id="envelope" class="envelope-unit">
+    <div class="envelope-back" aria-hidden="true"></div><div class="envelope-front" aria-hidden="true"></div>
+    <div class="envelope-flap" aria-hidden="true"></div><div class="envelope-seal" aria-hidden="true">🍎</div>
+    <button type="button" id="unseal" class="unseal" aria-controls="letter-note" aria-expanded="false">🍎 轻触拆开</button>
+  </div>
+  <article class="letter-paper" id="letter-note" aria-hidden="true">
     <p class="eyebrow">🍎 送你一颗平安果</p>
     <h1 id="headline" tabindex="-1">平安夜不重要，<br>重要的是平安。</h1>
     <p class="greeting">愿你岁岁平安，所遇皆暖。<br>平安喜乐，平安夜快乐 🎄</p>
   </article>
-  <div class="envelope-front" aria-hidden="true"></div><div class="envelope-flap" aria-hidden="true"></div><div class="envelope-seal" aria-hidden="true">🍎</div>
-  </section></div>
+</section></div>
   <noscript><p>🍎 送你一颗平安果。平安夜不重要，重要的是平安。愿你岁岁平安。</p></noscript>
 </main>
 <script>
@@ -109,11 +138,21 @@ const greens=['#e4deb1','#c4e5a6','#d0ebaf','#b6d992','#d5e7a9'];
 const stage=document.getElementById('stage'),board=document.getElementById('board'),final=document.getElementById('final');
 const quiet=window.matchMedia('(prefers-reduced-motion: reduce)');
 const random=(a,b)=>a+Math.random()*(b-a);
+const envelope=document.getElementById('envelope');
+const seal=document.getElementById('unseal');
+const paper=document.getElementById('letter-note');
+function positionStart(){
+  if(stage.classList.contains('travelling'))return;
+  const frame=stage.getBoundingClientRect(), area=final.getBoundingClientRect();
+  envelope.style.setProperty('--drop', (frame.top+Math.min(frame.height,window.innerHeight)*.48-area.top-area.height*.58)+'px');
+}
+positionStart();
+window.addEventListener('resize',positionStart,{passive:true});
 let timer=0;
 function showBlessings() {
   window.clearTimeout(timer);
   stage.classList.remove('arrived');
-  final.hidden=true;
+  stage.classList.add('assembling');
   board.querySelectorAll('.window').forEach(el=>el.remove());
   const order=positions.map((_,i)=>i);
   for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
@@ -134,14 +173,19 @@ function showBlessings() {
   });
   board.append(fragment);
   function showMain(){
-    final.hidden=false;
+    paper.setAttribute('aria-hidden','false');
+    seal.setAttribute('aria-expanded','true');
     window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
       stage.classList.add('arrived');
     }));
   }
   if(quiet.matches)showMain();else timer=window.setTimeout(showMain,positions.length*79+920);
 }
-showBlessings();
+seal.addEventListener('click',()=>{
+  seal.disabled=true;
+  stage.classList.add('travelling');
+  if(quiet.matches)showBlessings();else window.setTimeout(showBlessings,1030);
+},{once:true});
 })();
 </script>
 </body>
