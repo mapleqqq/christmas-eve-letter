@@ -109,6 +109,29 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
 @keyframes unit-fade{0%,58%{opacity:1}100%{opacity:0}}
 @keyframes pull-paper{0%{opacity:0;transform:translateY(54%) scale(.57,.22);clip-path:inset(0 0 70% 0)}36%{opacity:1;transform:translateY(24%) scale(.74,.51);clip-path:inset(0 0 36% 0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce){.stage.travelling .envelope-unit,.unseal{transition:none}.stage.arrived .envelope-unit{display:none}.stage.arrived .letter-paper{animation:none;opacity:1}}
+
+/* The paper is an actual child of the envelope, sandwiched between its back and pocket. */
+.finish-slot,.stage .final:not([hidden]),.stage.arrived .final{min-height:clamp(195px,28svh,228px)}
+.stage .envelope-unit{top:72%}
+.stage.travelling .envelope-unit{transform:translate(-50%,-50%) scale(.96)}
+.envelope-unit .letter-paper{position:absolute;inset:auto 5% calc(100% - 20px);width:90%;margin:0;padding:10px 6px;z-index:2;box-shadow:0 4px 12px #08091db5;transform-origin:center bottom}
+.envelope-unit .letter-paper .eyebrow{font-size:clamp(.64rem,2.45vw,.82rem);letter-spacing:.10em;margin:0 0 4px}
+.envelope-unit .letter-paper h1{font-size:clamp(1.1rem,4.25vw,1.62rem);line-height:1.15;margin:0 0 5px;letter-spacing:.015em}
+.envelope-unit .letter-paper h1 br{display:initial}
+.envelope-unit .letter-paper .greeting{font-size:clamp(.63rem,2.6vw,.76rem);line-height:1.3}
+.stage.arrived .envelope-unit{animation:none;pointer-events:none}
+.stage.arrived .envelope-unit .letter-paper{visibility:visible;animation:pocket-slide 1.78s .99s cubic-bezier(.17,.75,.25,1) both}
+@keyframes pocket-slide{
+  0%{opacity:1;transform:translateY(calc(100% + 33px)) scaleY(.73);clip-path:inset(0 0 100% 0)}
+  25%{opacity:1;transform:translateY(calc(69% + 9px)) scaleY(.85);clip-path:inset(0 0 78% 0)}
+  58%{opacity:1;transform:translateY(37%) scaleY(.94);clip-path:inset(0 0 23% 0)}
+  100%{opacity:1;transform:translateY(0) scaleY(1);clip-path:inset(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .stage.arrived .envelope-unit{display:block}
+  .stage.arrived .envelope-unit .letter-paper{animation:none;opacity:1;clip-path:none;transform:none}
+  .stage.arrived .envelope-unit .envelope-flap{animation:none;transform:rotateX(176deg)}
+}
 </style>
 </head>
 <body>
@@ -117,15 +140,16 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
   <div class="veil" aria-hidden="true"></div>
   <div class="finish-slot"><section id="final" class="final" aria-label="平安夜来信">
   <div id="envelope" class="envelope-unit">
-    <div class="envelope-back" aria-hidden="true"></div><div class="envelope-front" aria-hidden="true"></div>
-    <div class="envelope-flap" aria-hidden="true"></div><div class="envelope-seal" aria-hidden="true">🍎</div>
-    <button type="button" id="unseal" class="unseal" aria-controls="letter-note" aria-expanded="false">🍎 轻触拆开</button>
-  </div>
-  <article class="letter-paper" id="letter-note" aria-hidden="true">
+    <div class="envelope-back" aria-hidden="true"></div><article class="letter-paper" id="letter-note" aria-hidden="true">
     <p class="eyebrow">🍎 送你一颗平安果</p>
     <h1 id="headline" tabindex="-1">平安夜不重要，<br>重要的是平安。</h1>
     <p class="greeting">愿你岁岁平安，所遇皆暖。<br>平安喜乐，平安夜快乐 🎄</p>
   </article>
+    <div class="envelope-front" aria-hidden="true"></div>
+    <div class="envelope-flap" aria-hidden="true"></div><div class="envelope-seal" aria-hidden="true">🍎</div>
+    <button type="button" id="unseal" class="unseal" aria-controls="letter-note" aria-expanded="false">🍎 轻触拆开</button>
+  </div>
+  
 </section></div>
   <noscript><p>🍎 送你一颗平安果。平安夜不重要，重要的是平安。愿你岁岁平安。</p></noscript>
 </main>
@@ -144,7 +168,7 @@ const paper=document.getElementById('letter-note');
 function positionStart(){
   if(stage.classList.contains('travelling'))return;
   const frame=stage.getBoundingClientRect(), area=final.getBoundingClientRect();
-  envelope.style.setProperty('--drop', (frame.top+Math.min(frame.height,window.innerHeight)*.48-area.top-area.height*.58)+'px');
+  envelope.style.setProperty('--drop', (frame.top+Math.min(frame.height,window.innerHeight)*.48-area.top-area.height*.72)+'px');
 }
 positionStart();
 window.addEventListener('resize',positionStart,{passive:true});
