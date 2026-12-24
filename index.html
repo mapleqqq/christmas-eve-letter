@@ -60,6 +60,29 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
 .stage h1{font-size:clamp(1.42rem,5.5vw,2.55rem);line-height:1.18;margin:0 0 .44rem;letter-spacing:.035em}
 .stage .greeting{font-size:clamp(.74rem,3vw,.95rem);line-height:1.4}
 @media(min-width:620px){.stage h1 br{display:none}.stage h1 br::after{content:' '}}
+
+/* A red envelope opens in the reserved space above the apple. */
+.finish-slot{min-height:clamp(142px,22svh,184px)}
+.stage .final,.stage.arrived .final{position:relative;overflow:hidden;isolation:isolate;perspective:700px;transform:none;transition:none;opacity:1;padding:5px 4px 12px}
+.envelope-back,.envelope-front,.envelope-flap,.envelope-seal{position:absolute;left:50%;bottom:10px;width:min(66%,15rem);aspect-ratio:2.25;border-radius:8px;transform:translateX(-50%);pointer-events:none}
+.envelope-back{z-index:1;background:linear-gradient(145deg,#d95761,#92243f);border:1px solid #f5a0a2}
+.envelope-front{z-index:4;background:linear-gradient(150deg,#ca4a56,#902642);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
+.envelope-flap{z-index:5;background:linear-gradient(165deg,#f2787c,#ad2d49);clip-path:polygon(0 0,100% 0,50% 69%);transform-origin:top center}
+.envelope-seal{z-index:6;bottom:clamp(30px,7vw,53px);width:2rem;aspect-ratio:1;display:grid;place-items:center;border:1px solid #ffdf9e;border-radius:50%;font-size:1rem;background:#f7c985;box-shadow:0 2px 5px #2c0b19a0}
+.letter-paper{isolation:isolate;position:relative;z-index:2;max-width:34rem;margin:0 auto;padding:clamp(.64rem,2.5vmin,1rem) clamp(.7rem,3.4vmin,1.26rem);border-radius:3px 3px 9px 9px;border:1px solid #fce5aa;background:radial-gradient(ellipse at 50% 100%,#fffaf2 0,transparent 70%),linear-gradient(145deg,#faeacb,#fff7e7);box-shadow:0 3px 8px #07091b55,inset 0 0 0 3px #aa663a15;transform-origin:bottom center}
+.letter-paper::after{content:'';position:absolute;z-index:-1;inset:49% 0 auto;border-top:1px solid #b5855530;box-shadow:0 1px 4px #e8bf8540;pointer-events:none}
+.letter-paper .eyebrow{color:#7d3446}
+.letter-paper h1{color:#4d2230}
+.letter-paper .greeting{color:#643e43}
+.stage.arrived .envelope-back,.stage.arrived .envelope-front{animation:envelope-leave 2.8s ease both}
+.stage.arrived .envelope-seal{animation:seal-release .72s ease both}
+.stage.arrived .envelope-flap{animation:envelope-open 1.8s ease both}
+.stage.arrived .letter-paper{animation:unfold-letter 1.65s .72s cubic-bezier(.18,.7,.22,1) both}
+@keyframes envelope-leave{0%{opacity:0;transform:translate(-50%,10px)}14%,67%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,15px) scale(.88)}}
+@keyframes seal-release{0%{opacity:0;transform:translate(-50%,10px)}45%,65%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px) scale(.78)}}
+@keyframes envelope-open{0%{opacity:0;transform:translate(-50%,10px) rotateX(0)}22%,37%{opacity:1;transform:translate(-50%,0) rotateX(0)}62%{opacity:1;transform:translate(-50%,0) rotateX(164deg)}100%{opacity:0;transform:translate(-50%,0) rotateX(175deg)}}
+@keyframes unfold-letter{0%{opacity:0;transform:translateY(79%) scale(.58,.23) rotate(-4deg);clip-path:inset(0 0 75% 0)}32%{opacity:1;transform:translateY(37%) scale(.72,.45) rotate(-2deg);clip-path:inset(0 0 36% 0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.stage.arrived .envelope-back,.stage.arrived .envelope-front,.stage.arrived .envelope-flap,.stage.arrived .envelope-seal{display:none}.stage.arrived .letter-paper{animation:none}}
 </style>
 </head>
 <body>
@@ -67,9 +90,13 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
   <div id="board" class="board" aria-hidden="true"><svg class="apple-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 31 C37 19 13 20 9 39 C3 55 13 76 23 87 C33 99 41 96 50 91 C59 96 68 99 78 87 C89 76 98 55 91 39 C87 20 65 19 50 31Z"/><path d="M49 28 C48 21 46 16 43 15 L46 12 C49 15 51 19 52 23 C58 10 68 3 84 5 C82 15 69 24 53 25 L53 29Z"/></svg></div>
   <div class="veil" aria-hidden="true"></div>
   <div class="finish-slot"><section id="final" class="final" aria-labelledby="headline" hidden>
+  <div class="envelope-back" aria-hidden="true"></div>
+  <article class="letter-paper">
     <p class="eyebrow">🍎 送你一颗平安果</p>
     <h1 id="headline" tabindex="-1">平安夜不重要，<br>重要的是平安。</h1>
     <p class="greeting">愿你岁岁平安，所遇皆暖。<br>平安喜乐，平安夜快乐 🎄</p>
+  </article>
+  <div class="envelope-front" aria-hidden="true"></div><div class="envelope-flap" aria-hidden="true"></div><div class="envelope-seal" aria-hidden="true">🍎</div>
   </section></div>
   <noscript><p>🍎 送你一颗平安果。平安夜不重要，重要的是平安。愿你岁岁平安。</p></noscript>
 </main>
