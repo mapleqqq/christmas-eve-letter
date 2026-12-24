@@ -100,11 +100,12 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
 .stage.travelling .envelope-unit .envelope-seal{display:grid}
 .stage.arrived .envelope-unit{animation:unit-fade 2.55s ease both;pointer-events:none}
 .stage.arrived .envelope-unit .envelope-back,.stage.arrived .envelope-unit .envelope-front{animation:none}
-.stage.arrived .envelope-unit .envelope-flap{animation:flap-real 1.27s ease both}
+.stage.arrived .envelope-unit .envelope-flap{animation:flap-real 1.27s ease both,flap-depth 1.27s steps(1,end) both}
 .stage.arrived .envelope-unit .envelope-seal{animation:seal-real .58s ease both}
 .letter-paper{visibility:hidden;opacity:0}
 .stage.arrived .letter-paper{visibility:visible;animation:pull-paper 1.72s .72s cubic-bezier(.16,.76,.22,1) both}
-@keyframes flap-real{0%,22%{transform:rotateX(0)}100%{transform:rotateX(176deg)}}
+@keyframes flap-real{0%,22%{transform:rotateX(0)}54%{transform:rotateX(90deg)}100%{transform:rotateX(176deg)}}
+@keyframes flap-depth{0%{z-index:5}54%,100%{z-index:0}}
 @keyframes seal-real{0%,28%{opacity:1}100%{opacity:0}}
 @keyframes unit-fade{0%,58%{opacity:1}100%{opacity:0}}
 @keyframes pull-paper{0%{opacity:0;transform:translateY(54%) scale(.57,.22);clip-path:inset(0 0 70% 0)}36%{opacity:1;transform:translateY(24%) scale(.74,.51);clip-path:inset(0 0 36% 0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
@@ -133,7 +134,7 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
 @media(prefers-reduced-motion:reduce){
   .stage.arrived .envelope-unit{display:block}
   .stage.arrived .envelope-unit .letter-paper{animation:none;opacity:1;clip-path:none;transform:none;z-index:8}
-  .stage.arrived .envelope-unit .envelope-flap{animation:none;transform:rotateX(176deg)}
+  .stage.arrived .envelope-unit .envelope-flap{animation:none;transform:rotateX(176deg);z-index:0}
 }
 </style>
 </head>
