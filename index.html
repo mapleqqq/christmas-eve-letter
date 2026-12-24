@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b35">
-<meta name="description" content="一屏平安夜祝福，最后送你一颗平安果。">
+<meta name="description" content="四十张小便签拼成一颗苹果，送你平安夜祝福。">
 <title>一封平安夜的信</title>
 <style>
 :root{color-scheme:dark;--gold:#ffe0ac;--cream:#fff2db;--blue:#101b35}
@@ -36,11 +36,23 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
 .replay{font:inherit;padding:.45rem .95rem;min-height:44px;margin-top:1.15rem;border:1px solid #f2d3a371;border-radius:50px;background:transparent;color:var(--gold);cursor:pointer}
 .replay:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.window,.final,.veil{animation:none!important;transition:none!important}.window{opacity:1}}
+
+/* Independent, slightly rotated notes form one apple rather than a grid. */
+.board{display:block;inset:auto;top:49%;left:50%;width:min(95vw,78svh,39rem);height:min(93vw,76svh,38rem);transform:translate(-50%,-50%);isolation:isolate}
+.apple-guide{position:absolute;inset:0;width:100%;height:100%;z-index:-1;color:#d95067;opacity:.16;filter:drop-shadow(0 0 26px #ed5f7580)}
+.apple-guide path:first-child{fill:currentColor}.apple-guide path:last-child{fill:#a7d884}
+.board .window{position:absolute;left:var(--x);top:var(--y);width:var(--w);min-height:0;overflow:visible;display:grid;place-items:center;border-radius:2px;color:#532536;background:var(--note);border:1px solid #fff5;box-shadow:2px 4px 9px #0e0a2390;animation:note-in .43s var(--delay) cubic-bezier(.17,.8,.22,1.22) both;transform:translate(-50%,-50%) rotate(var(--turn));z-index:var(--layer)}
+.board .window p{width:100%;min-height:clamp(24px,5.2vmin,38px);display:grid;place-items:center;padding:.22rem .14rem;font-size:clamp(.56rem,2.4vmin,.78rem);line-height:1.21;letter-spacing:-.025em}
+.board .window.is-leaf{color:#263a24}
+.board .window::before{content:'';position:absolute;width:27%;height:5px;top:-3px;left:37%;border-radius:1px;background:#fff3ca8c;transform:rotate(-9deg)}
+@keyframes note-in{from{opacity:0;transform:translate(calc(-50% + var(--in-x)) ,calc(-50% + var(--in-y))) rotate(var(--from-turn)) scale(.36)}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--turn)) scale(1)}}
+.veil{background:#09102379}
+@media(prefers-reduced-motion:reduce){.board .window{animation:none;opacity:1}}
 </style>
 </head>
 <body>
 <main id="stage" class="stage">
-  <div id="board" class="board" aria-hidden="true"></div>
+  <div id="board" class="board" aria-hidden="true"><svg class="apple-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 31 C37 19 13 20 9 39 C3 55 13 76 23 87 C33 99 41 96 50 91 C59 96 68 99 78 87 C89 76 98 55 91 39 C87 20 65 19 50 31Z"/><path d="M49 28 C48 21 46 16 43 15 L46 12 C49 15 51 19 52 23 C58 10 68 3 84 5 C82 15 69 24 53 25 L53 29Z"/></svg></div>
   <div class="veil" aria-hidden="true"></div>
   <section id="final" class="final" aria-labelledby="headline" hidden>
     <div class="seal" aria-hidden="true">🍎</div>
@@ -53,80 +65,48 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
 </main>
 <script>
 (() => {
-  const lines = [
-    '愿你岁岁平安','愿你今夜做个甜甜的梦','愿你一路有灯，归家有暖',
-    '平安喜乐，万事顺遂','愿你所念之人，都平平安安','愿好运悄悄走向你',
-    '愿你冬天不冷，心里有光','愿你的烦恼落在雪里','愿你每天都有值得笑的事',
-    '愿你被温柔以待','愿你走过的路都有好风景','愿你爱的，也爱着你',
-    '愿好消息比雪先到','愿你三餐有味，四季不慌','愿你有勇气，也有人依靠',
-    '愿你期待的事都慢慢实现','愿你今天比昨天更开心','平安夜快乐',
-    "愿你做喜欢的事，见想见的人",
-    "愿你有说走就走的勇气",
-    "愿你的努力都被看见",
-    "愿你今晚的心事轻一点",
-    "愿每次出发都有好天气",
-    "愿你回家时总有一盏灯",
-    "愿你累的时候，能安心歇一会儿",
-    "愿你把喜欢留给值得的事",
-    "愿你遇到难题，也遇到帮你的人",
-    "愿你一觉睡到自然醒",
-    "愿你收到一个刚刚好的拥抱",
-    "愿你的冰箱常有好吃的",
-    "愿你忙里也能偷一点闲",
-    "愿你偶尔绕路，也能看到好风景",
-    "愿你常有好奇心，也常有好心情",
-    "愿你不赶时间时，任雪慢慢下",
-    "愿你和老朋友还有说不完的话",
-    "愿你的好消息有人来分享",
-    "愿你想吃的那家店刚好没排队",
-    "愿你照顾别人，也记得照顾自己",
-    "愿你每次出门，都能平安回来",
-    "愿今晚的祝福陪你走得久一点"
-  ];
-  const icons = ['🍎','✦','♡','❄','🎁'];
-  const turns = [-2,1,-1.2,1.8,0,1.1];
-  const stage = document.getElementById('stage');
-  const board = document.getElementById('board');
-  const final = document.getElementById('final');
-  const title = document.getElementById('headline');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let timer;
-  function play(fromButton) {
-    window.clearTimeout(timer);
-    stage.classList.remove('arrived');
-    final.hidden = true;
-    const frag = document.createDocumentFragment();
-    const slots = Array.from({length:20},() => {const slot=document.createElement('div');slot.className='slot';frag.append(slot);return slot;});
-    lines.forEach((line,i) => {
-      const win = document.createElement('div');
-      win.className = 'window';
-      win.style.setProperty('--delay', (i * 75) + 'ms');
-      win.style.setProperty('--turn', turns[i % turns.length] + 'deg');
-      const bar = document.createElement('div');
-      bar.className = 'bar';
-      const label = document.createElement('span');
-      label.textContent = icons[i % icons.length] + ' 平安夜祝福';
-      const dots = document.createElement('span');
-      dots.textContent = '● ●';
-      bar.append(label,dots);
-      const text = document.createElement('p');
-      text.textContent = line;
-      win.append(bar,text);
-      slots[i % slots.length].append(win);
-    });
-    board.replaceChildren(frag);
-    function land() {
-      final.hidden = false;
-      window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
-        stage.classList.add('arrived');
-        if (fromButton) title.focus({preventScroll:true});
-      }));
-    }
-    if (reduced.matches) land();
-    else timer = window.setTimeout(land,lines.length * 75 + 790);
+const lines=["岁岁平安","今晚好梦","归家有暖","平安喜乐","万事顺遂","好运靠近","冬日有光","烦恼落雪","天天开心","被温柔以待","一路有好风景","所爱也爱你","好消息先到","三餐有味","四季不慌","期待成真","想见就见","睡到自然醒","有勇气也有依靠","今天比昨天快乐","有人等你回家","下班路上不堵","热饭刚刚好","有人和你分享","累了就好好休息","愿你自在","愿你常有笑意","喝到刚好的热茶","愿你慢慢来也好","惦记的人都平安","生日之外也被祝福","偶尔遇见小惊喜","老友常联系","好事都在路上","愿你出门有晴天","愿你平安回来","散步时遇见好月亮","今晚的雪很温柔","平安夜快乐","送你一颗平安果"];
+const positions=[[22,29],[32,25],[42,30],[58,30],[68,25],[79,29],[12,43],[24,41],[37,43],[49,39],[61,43],[75,41],[87,43],[12,57],[25,56],[37,57],[50,53],[63,56],[76,56],[88,57],[16,70],[29,69],[43,71],[57,68],[71,70],[84,70],[23,81],[37,83],[51,79],[64,83],[77,81],[32,93],[44,90],[57,91],[69,93],[52,18],[60,14],[68,9],[76,7],[66,19]];
+const reds=['#ffd6d6','#ffc3c4','#ef939c','#f3a8aa','#ffdfc8','#ffb3bd','#ffd9df'];
+const greens=['#e4deb1','#c4e5a6','#d0ebaf','#b6d992','#d5e7a9'];
+const stage=document.getElementById('stage'),board=document.getElementById('board'),final=document.getElementById('final'),title=document.getElementById('headline');
+const quiet=window.matchMedia('(prefers-reduced-motion: reduce)');
+const random=(a,b)=>a+Math.random()*(b-a);
+let timer=0;
+function play(focusEnding) {
+  window.clearTimeout(timer);
+  stage.classList.remove('arrived');
+  final.hidden=true;
+  board.querySelectorAll('.window').forEach(el=>el.remove());
+  const order=positions.map((_,i)=>i);
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  const fragment=document.createDocumentFragment();
+  order.forEach((point,i)=>{
+    const [x,y]=positions[point], leaf=point>=35;
+    const note=document.createElement('div');
+    note.className=leaf?'window is-leaf':'window';
+    const val={'--x':(x+random(-1.8,1.8))+'%','--y':(y+random(-1.9,1.9))+'%','--w':random(11.9,15.3)+'%',
+      '--delay':i*79+'ms','--turn':random(-20,20)+'deg','--from-turn':random(-47,47)+'deg',
+      '--in-x':random(-64,64)+'px','--in-y':random(-58,58)+'px','--layer':i+1,
+      '--note':leaf?greens[point-35]:reds[point%reds.length]};
+    for(const [k,v] of Object.entries(val))note.style.setProperty(k,v);
+    const message=document.createElement('p');
+    message.textContent=lines[i];
+    note.append(message);
+    fragment.append(note);
+  });
+  board.append(fragment);
+  function showMain(){
+    final.hidden=false;
+    window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
+      stage.classList.add('arrived');
+      if(focusEnding)title.focus({preventScroll:true});
+    }));
   }
-  document.getElementById('replay').addEventListener('click',() => play(true));
-  play(false);
+  if(quiet.matches)showMain();else timer=window.setTimeout(showMain,positions.length*79+920);
+}
+document.getElementById('replay').addEventListener('click',()=>play(true));
+play(false);
 })();
 </script>
 </body>
