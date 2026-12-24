@@ -89,8 +89,8 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
 .stage .final:not([hidden]),.stage.arrived .final{overflow:visible;min-height:clamp(148px,22svh,190px);padding:0;display:grid;place-items:start center}
 .stage .board{visibility:hidden}
 .stage.assembling .board{visibility:visible}
-.stage .envelope-unit{position:absolute;top:58%;left:50%;width:min(66vw,15.4rem);aspect-ratio:2.25;z-index:3;transform:translate(-50%,calc(-50% + var(--drop,0px))) scale(1.24);transition:transform 1.13s cubic-bezier(.25,.72,.27,1);perspective:650px}
-.stage.travelling .envelope-unit{transform:translate(-50%,-50%) scale(.88)}
+.stage .envelope-unit{position:absolute;top:58%;left:50%;width:min(66vw,15.4rem);aspect-ratio:2.25;z-index:3;transform:translate(-50%,calc(-50% + var(--drop,0px))) scale(1.24);perspective:650px}
+.stage.travelling .envelope-unit{transform:translate(-50%,-50%) scale(.88);transition:transform 1.13s cubic-bezier(.25,.72,.27,1)}
 .envelope-unit .envelope-back,.envelope-unit .envelope-front,.envelope-unit .envelope-flap{width:100%;inset:0;transform:none}
 .envelope-unit .envelope-flap{transform:rotateX(0)}
 .unseal{position:absolute;z-index:7;left:50%;top:61%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:.38rem;white-space:nowrap;min-height:44px;border:1px solid #ffe2a5;border-radius:99px;padding:.4rem .8rem;font:700 .8rem/1.1 system-ui,sans-serif;background:#f8d39d;color:#552c32;box-shadow:0 3px 7px #3a132750;cursor:pointer;transition:opacity .25s ease}
@@ -108,7 +108,7 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
 @keyframes seal-real{0%,28%{opacity:1}100%{opacity:0}}
 @keyframes unit-fade{0%,58%{opacity:1}100%{opacity:0}}
 @keyframes pull-paper{0%{opacity:0;transform:translateY(54%) scale(.57,.22);clip-path:inset(0 0 70% 0)}36%{opacity:1;transform:translateY(24%) scale(.74,.51);clip-path:inset(0 0 36% 0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
-@media(prefers-reduced-motion:reduce){.stage .envelope-unit,.unseal{transition:none}.stage.arrived .envelope-unit{display:none}.stage.arrived .letter-paper{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.stage.travelling .envelope-unit,.unseal{transition:none}.stage.arrived .envelope-unit{display:none}.stage.arrived .letter-paper{animation:none;opacity:1}}
 </style>
 </head>
 <body>
