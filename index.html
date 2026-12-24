@@ -100,8 +100,8 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
 .stage.travelling .envelope-unit .envelope-seal{display:grid}
 .stage.arrived .envelope-unit{animation:unit-fade 2.55s ease both;pointer-events:none}
 .stage.arrived .envelope-unit .envelope-back,.stage.arrived .envelope-unit .envelope-front{animation:none}
-.stage.arrived .envelope-unit .envelope-flap{animation:flap-real 1.27s ease both,flap-depth 1.27s steps(1,end) both}
-.stage.arrived .envelope-unit .envelope-seal{animation:seal-real .58s ease both}
+.stage.arrived .envelope-unit .envelope-flap{animation:flap-real .84s ease both,flap-depth .84s steps(1,end) both}
+.stage.arrived .envelope-unit .envelope-seal{animation:seal-real .38s ease both}
 .letter-paper{visibility:hidden;opacity:0}
 .stage.arrived .letter-paper{visibility:visible;animation:pull-paper 1.72s .72s cubic-bezier(.16,.76,.22,1) both}
 @keyframes flap-real{0%,22%{transform:rotateX(0)}54%{transform:rotateX(90deg)}100%{transform:rotateX(176deg)}}
@@ -121,7 +121,7 @@ h1:focus-visible{outline:2px solid #ffe1a2;outline-offset:6px}
 .envelope-unit .letter-paper h1 br{display:initial}
 .envelope-unit .letter-paper .greeting{font-size:clamp(.63rem,2.6vw,.76rem);line-height:1.3}
 .stage.arrived .envelope-unit{animation:none;pointer-events:none}
-.stage.arrived .envelope-unit .letter-paper{visibility:visible;animation:pocket-slide 2.48s .99s cubic-bezier(.32,.58,.35,1) both,paper-depth 2.48s .99s steps(1,end) both}
+.stage.arrived .envelope-unit .letter-paper{visibility:visible;animation:pocket-slide 1.72s .63s cubic-bezier(.32,.58,.35,1) both,paper-depth 1.72s .63s steps(1,end) both}
 @keyframes paper-depth{0%{z-index:2}33%,100%{z-index:8}}
 @keyframes pocket-slide{
   0%{opacity:1;transform:translate(0,calc(100% - 7px)) scaleY(.72);clip-path:inset(0 0 100% 0)}
